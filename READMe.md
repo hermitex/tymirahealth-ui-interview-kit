@@ -1,132 +1,36 @@
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-# TymiraHealth Scheduling – API Quick Guide for Frontend/UI/UX Task
+## Getting Started
 
-You don’t need to implement every field — focus on **visualizing schedules**, **creating slot rules**, and **generating slots**.
+First, run the development server:
 
----
-
-## Key Concepts
-
-* A **Provider Schedule** defines when a provider is available (weekly recurrence)
-* **Schedule Rules** define the actual hours per weekday
-* **Schedule Exceptions** allow overriding hours for a specific date
-* Slots are **generated from schedules** (you don’t create them manually)
-
----
-
-## 1. Create Provider Schedule
-
-`POST /api/v1/provider-schedules/`
-
-Defines the overall scheduling configuration for a provider.
-
-```json
-{
-  "provider_id": "uuid",
-  "organization_id": "uuid",
-  "timezone": "Africa/Nairobi",
-  "slot_granularity_minutes": 15,
-  "default_duration_minutes": 30,
-  "buffer_before_minutes": 5,
-  "buffer_after_minutes": 5,
-  "max_daily_appointments": 10,
-  "max_book_ahead_days": 30,
-  "is_active": true
-}
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
 ```
 
----
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-## 2. Add Weekly Rules
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-`POST /api/v1/provider-schedule-rules/`
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-Add recurring weekly availability (per weekday).
+## Learn More
 
-```json
-{
-  "schedule_id": "uuid",
-  "weekday": 1,                // 1 = Monday, 7 = Sunday
-  "start_local_time": "09:00",
-  "end_local_time": "17:00",
-  "capacity": 1
-}
-```
+To learn more about Next.js, take a look at the following resources:
 
-Call this multiple times to build the weekly schedule (e.g., Mon-Fri 9–5).
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
----
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## 3. Add Schedule Exception
+## Deploy on Vercel
 
-`POST /api/v1/provider-schedule-exceptions/`
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-Override a single date’s availability (e.g., holiday, partial day).
-
-```json
-{
-  "schedule_id": "uuid",
-  "date_local": "2025-09-05",
-  "is_open": false,
-  "note": "Public Holiday"
-}
-```
-
-Or allow only specific hours that day:
-
-```json
-{
-  "schedule_id": "uuid",
-  "date_local": "2025-09-07",
-  "is_open": true,
-  "start_local_time": "10:00",
-  "end_local_time": "14:00",
-  "note": "Special Sunday Clinic"
-}
-```
-
----
-
-## 4. Generate Slots
-
-`POST /api/v1/slot-generation`
-
-Create slots from the schedule within a date range.
-
-```json
-{
-  "provider_id": "uuid",
-  "organization_id": "uuid",
-  "from_date": "2025-09-01",
-  "to_date": "2025-09-14"
-}
-```
-
-> You can assume slots are **automatically generated** and will appear in a `GET /slots/search` if needed.
-
----
-
-## 5. Optional – Hold a Slot
-
-`POST /api/v1/slot-holds`
-
-To simulate booking workflows.
-
-```json
-{
-  "slot_id": "uuid",
-  "client_id": "uuid",
-  "session_token": "string",
-  "ip_address": "string",
-  "user_agent": "string"
-}
-```
-
----
-
-## Focus Areas for UI
-
-* Weekly Schedule: render weekdays + rule blocks
-* Exceptions: support overrides (closed day or partial open)
-* Generate Button: calls slot-generation endpoint
-* Display Slots: as a list or calendar with date, time, capacity
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

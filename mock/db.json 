@@ -1,0 +1,25 @@
+{
+  "providerSchedules": [
+    {
+      "id": "sched-1234",
+      "provider_id": "1234",
+      "organization_id": "org-001",
+      "timezone": "Africa/Nairobi",
+      "slot_granularity_minutes": 15,
+      "default_duration_minutes": 30,
+      "buffer_before_minutes": 5,
+      "buffer_after_minutes": 5,
+      "max_daily_appointments": 10,
+      "max_book_ahead_days": 30,
+      "is_active": true
+    }
+  ],
+  "providerScheduleRules": [
+    { "id": "rule-1", "schedule_id": "sched-1234", "weekday": 1, "start_local_time": "09:00", "end_local_time": "12:00", "capacity": 1 },
+    { "id": "rule-2", "schedule_id": "sched-1234", "weekday": 1, "start_local_time": "13:00", "end_local_time": "17:00", "capacity": 1 },
+    { "id": "rule-3", "schedule_id": "sched-1234", "weekday": 2, "start_local_time": "09:00", "end_local_time": "17:00", "capacity": 1 }
+  ],
+  "providers": [
+    { "id": "1234", "name": "Dr. Jane Doe" }
+  ]
+}

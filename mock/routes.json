@@ -1,0 +1,6 @@
+{
+  "/api/v1/provider-schedules": "/providerSchedules",
+  "/api/v1/provider-schedule-rules": "/providerScheduleRules",
+  "/api/v1/providers/:id/schedules": "/providerScheduleRules?schedule_id=sched-:id",
+  "/api/v1/slot-generation": "/slot-generation"
+}

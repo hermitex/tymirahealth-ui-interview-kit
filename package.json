@@ -6,7 +6,8 @@
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "api": "json-server --watch mock/db.json --routes mock/routes.json --middlewares mock/slot-gen.js --port 4000"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.87.0",
@@ -25,6 +26,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "15.5.2",
+    "json-server": "1.0.0-beta.3",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

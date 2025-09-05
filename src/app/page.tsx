@@ -1,5 +1,7 @@
+import ProviderSchedulesModule from "@/modules/scheduling";
+
 const Home = () => {
-  return <div>Home</div>;
+  return <ProviderSchedulesModule />;
 };
 
 export default Home;

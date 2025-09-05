@@ -1,129 +1,57 @@
-// src/modules/scheduling/components/ProviderSchedulesTable.tsx
+// src/app/page.tsx
 "use client";
 
-import * as React from "react";
-import { useMemo } from "react";
-import {
-  ColumnDef,
-  flexRender,
-  getCoreRowModel,
-  useReactTable,
-} from "@tanstack/react-table";
 import { ProviderScheduleCreate } from "@/shared/types";
+import { useState } from "react";
+import ProviderSchedulesTable from "./elements/ProviderSchedulesTable";
 
-type Props = {
-  data: ProviderScheduleCreate[];
-  isLoading?: boolean;
-  error?: Error | null;
-  onEdit?: (row: ProviderScheduleCreate) => void;
-  onGenerateSlots?: (row: ProviderScheduleCreate) => void;
-};
+export default function ProviderSchedulesModule() {
+  const [rows] = useState<ProviderScheduleCreate[]>([
+    {
+      provider_id: "1234",
+      organization_id: "org-001",
+      timezone: "Africa/Nairobi",
+      slot_granularity_minutes: 15,
+      default_duration_minutes: 30,
+      buffer_before_minutes: 5,
+      buffer_after_minutes: 5,
+      max_daily_appointments: 10,
+      max_book_ahead_days: 30,
+      is_active: true,
+    },
+  ]);
 
-export default function ProviderSchedulesTable({
-  data,
-  isLoading,
-  error,
-  onEdit,
-  onGenerateSlots,
-}: Props) {
-  const columns = useMemo<ColumnDef<ProviderScheduleCreate>[]>(
-    () => [
-      { header: "Provider", accessorKey: "provider_id" },
-      { header: "Organization", accessorKey: "organization_id" },
-      { header: "Timezone", accessorKey: "timezone" },
-      { header: "Granularity (min)", accessorKey: "slot_granularity_minutes" },
-      {
-        header: "Default Duration (min)",
-        accessorKey: "default_duration_minutes",
-      },
-      { header: "Buffer Before (min)", accessorKey: "buffer_before_minutes" },
-      { header: "Buffer After (min)", accessorKey: "buffer_after_minutes" },
-      { header: "Max Daily Appts", accessorKey: "max_daily_appointments" },
-      { header: "Max Book Ahead (days)", accessorKey: "max_book_ahead_days" },
-      {
-        header: "Active",
-        cell: ({ row }) => (
-          <span
-            className={
-              row.original.is_active ? "text-green-600" : "text-red-600"
-            }
-          >
-            {row.original.is_active ? "Yes" : "No"}
-          </span>
-        ),
-      },
-      {
-        header: "Actions",
-        cell: ({ row }) => (
-          <div className="flex gap-2">
-            <button
-              className="btn btn-secondary px-3 py-1 rounded-md"
-              onClick={() => onEdit?.(row.original)}
-            >
-              Edit weekly rules
-            </button>
-            <button
-              className="btn btn-primary px-3 py-1 rounded-md"
-              onClick={() => onGenerateSlots?.(row.original)}
-            >
-              Generate slots
-            </button>
-          </div>
-        ),
-      },
-    ],
-    [onEdit, onGenerateSlots]
-  );
+  const handleEdit = (row: ProviderScheduleCreate) => {
+    // Navigate or open drawer to weekly rules editor for row.provider_id
+  };
 
-  const table = useReactTable({
-    data,
-    columns,
-    getCoreRowModel: getCoreRowModel(),
-  });
+  const handleGenerateSlots = (row: ProviderScheduleCreate) => {
+    // Open modal prefilled with provider_id/organization_id and date range form
+  };
 
-  if (isLoading) {
-    return <div className="p-4 text-p2">Loading schedules…</div>;
-  }
-  if (error) {
-    return (
-      <div className="p-4 text-red-600">
-        Failed to load schedules: {error.message}
-      </div>
-    );
-  }
-  if (!data?.length) {
-    return <div className="p-4 text-p2">No schedules found.</div>;
-  }
+  const handleDelete = (row: ProviderScheduleCreate) => {
+    // Delete row
+  };
 
   return (
-    <div className="overflow-x-auto bg-white rounded-lg shadow-sm">
-      <table className="min-w-full text-left">
-        <thead className="bg-color-neutral">
-          {table.getHeaderGroups().map((headerGroup) => (
-            <tr key={headerGroup.id}>
-              {headerGroup.headers.map((header) => (
-                <th key={header.id} className="px-4 py-3 text-p3 font-semibold">
-                  {flexRender(
-                    header.column.columnDef.header,
-                    header.getContext()
-                  )}
-                </th>
-              ))}
-            </tr>
-          ))}
-        </thead>
-        <tbody className="divide-y">
-          {table.getRowModel().rows.map((row) => (
-            <tr key={row.id} className="hover:bg-neutral-50">
-              {row.getVisibleCells().map((cell) => (
-                <td key={cell.id} className="px-4 py-3 text-p3">
-                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <main className="mx-auto max-w-7xl p-6 space-y-6">
+      <div>
+        <h1 className="text-h2">Provider Schedules</h1>
+        <p className="text-p2 text-gray-600">
+          Manage weekly rules and generate slots.
+        </p>
+      </div>
+
+      <div className="overflow-x-auto">
+        <ProviderSchedulesTable
+          data={rows}
+          isLoading={false}
+          error={null}
+          onEdit={handleEdit}
+          onGenerateSlots={handleGenerateSlots}
+          onDelete={handleDelete}
+        />
+      </div>
+    </main>
   );
 }

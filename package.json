@@ -7,7 +7,7 @@
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "eslint",
-    "api": "json-server --watch mock/db.json --routes mock/routes.json --middlewares mock/slot-gen.js --port 4000"
+    "api": "json-server --watch mock/db.json --routes mock/routes.json --port 4000"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.7",

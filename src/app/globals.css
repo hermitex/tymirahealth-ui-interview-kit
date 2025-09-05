@@ -1,26 +1,462 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ============================= */
+/*       Tailwind v4 Theme       */
+/* ============================= */
+@theme {
+  /* Primary Colors */
+  --color-primary-phthalo: #1e1c85;
+  --color-primary-sapphire: #0057c0;
+
+  /* Secondary Colors */
+  --color-secondary-aquamarine: #00f5c1;
+  --color-secondary-neon: #5e59fc;
+
+  /* Accent Color */
+  --color-accent-bittersweet: #ff715b;
+
+  /* Background */
+  --color-background: #ffffff;
+  --color-background-dark: #121212;
+
+  --neutral-4: #fafafa;
+  --neutral-1: #dedede;
+
+  /* Text Colors */
+  --color-text: #2f2f2f;
+  /* Updated Light Mode Text */
+  --color-text-dark: #f5f5f5;
+  /* Brighter for better readability */
+
+  /* Dark Mode */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ============================= */
+/*       Font Faces              */
+/* ============================= */
+/* @font-face {
+  font-family: "Campton";
+  src: url("../public/assets/fonts/campton/CamptonRegular.otf")
+      format("opentype"),
+    url("../public/assets/fonts/campton/CamptonMedium.otf") format("opentype"),
+    url("../public/assets/fonts/campton/CamptonBold.otf") format("opentype");
+  font-style: normal;
+} */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* @font-face {
+  font-family: "Chillax";
+  src: url("../public/assets/fonts/campton/chillax/Fonts/OTF/Chillax-Regular.otf")
+      format("opentype"),
+    url("../public/assets/fonts/campton/chillax/Fonts/OTF/Chillax-Bold.otf")
+      format("opentype"),
+    url("../public/assets/fonts/campton/chillax/Fonts/Variable/Chillax-Variable.ttf")
+      format("truetype");
+  font-style: normal;
+} */
+
+/* ============================= */
+/*       Utility Classes         */
+/* ============================= */
+@layer utilities {
+  /* Background Colors */
+  .bg-primary-phthalo {
+    background-color: var(--color-primary-phthalo);
+  }
+
+  .bg-primary-sapphire {
+    background-color: var(--color-primary-sapphire);
+  }
+
+  .bg-secondary-aquamarine {
+    background-color: var(--color-secondary-aquamarine);
+  }
+
+  .bg-secondary-neon {
+    background-color: var(--color-secondary-neon);
+  }
+
+  .bg-accent-bittersweet {
+    background-color: var(--color-accent-bittersweet);
+  }
+
+  /* Text Colors */
+  .text-primary-phthalo {
+    color: var(--color-primary-phthalo);
+  }
+
+  .text-primary-sapphire {
+    color: var(--color-primary-sapphire);
+  }
+
+  .text-secondary-aquamarine {
+    color: var(--color-secondary-aquamarine);
+  }
+
+  .text-secondary-neon {
+    color: var(--color-secondary-neon);
+  }
+
+  .text-accent-bittersweet {
+    color: var(--color-accent-bittersweet);
+  }
+
+  .text-text {
+    color: var(--color-text);
+  }
+
+  .text-text-dark {
+    color: var(--color-text-dark);
+  }
+
+  /* Font Family */
+  .font-chillax {
+    font-family: "Chillax", sans-serif;
+  }
+
+  .font-campton {
+    font-family: "Campton", sans-serif;
+  }
+
+  /* Font Sizes */
+  .text-h1 {
+    font-size: 56px;
+    line-height: 84px;
+    font-weight: 700;
+  }
+
+  .text-h2 {
+    font-size: 32px;
+    line-height: 40px;
+    font-weight: 600;
+  }
+
+  .text-h3 {
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 600;
+  }
+
+  .text-p1 {
+    font-size: 18px;
+    line-height: 28px;
+    font-weight: 500;
+  }
+
+  .text-p2 {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 400;
+  }
+
+  .text-p3 {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+  }
+
+  /* Spacing */
+  .spacing-1 {
+    padding: 4px;
+  }
+
+  .spacing-2 {
+    padding: 8px;
+  }
+
+  .spacing-3 {
+    padding: 12px;
+  }
+
+  .spacing-4 {
+    padding: 16px;
+  }
+
+  .spacing-5 {
+    padding: 20px;
+  }
+
+  .spacing-6 {
+    padding: 24px;
+  }
+
+  .spacing-8 {
+    padding: 32px;
+  }
+
+  .spacing-10 {
+    padding: 40px;
+  }
+
+  .spacing-12 {
+    padding: 48px;
+    margin: 48px;
+  }
+
+  .spacing-16 {
+    padding: 64px;
+  }
+
+  .spacing-20 {
+    padding: 80px;
+  }
+
+  /* Border Radius */
+  .rounded-md {
+    border-radius: 8px;
+  }
+
+  .rounded-lg {
+    border-radius: 12px;
+  }
+
+  .rounded-xl {
+    border-radius: 16px;
+  }
+
+  .input-border-neutral {
+    border: 2px solid var(--neutral-1);
+  }
+
+  .bg-color-neutral {
+    background: var(--neutral-4);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ============================= */
+/*       Dark Mode Support       */
+/* ============================= */
+@layer utilities {
+  .dark .bg-primary-phthalo {
+    background-color: var(--color-primary-sapphire);
+  }
+
+  .dark .bg-primary-sapphire {
+    background-color: var(--color-primary-phthalo);
+  }
+
+  .dark .bg-secondary-aquamarine {
+    background-color: var(--color-secondary-neon);
+  }
+
+  .dark .bg-secondary-neon {
+    background-color: var(--color-secondary-aquamarine);
+  }
+
+  .dark .bg-accent-bittersweet {
+    background-color: var(--color-accent-bittersweet);
+  }
+
+  .dark .text-text {
+    color: var(--color-text-dark);
+  }
+}
+
+/* ============================= */
+/*       Hover Effects           */
+/* ============================= */
+@layer utilities {
+  .hover\:bg-primary-phthalo:hover {
+    background-color: var(--color-primary-sapphire);
+  }
+
+  .hover\:bg-primary-sapphire:hover {
+    background-color: var(--color-primary-phthalo);
+  }
+
+  .hover\:bg-secondary-aquamarine:hover {
+    background-color: var(--color-secondary-neon);
+  }
+
+  .hover\:bg-secondary-neon:hover {
+    background-color: var(--color-secondary-aquamarine);
+  }
+
+  .hover\:shadow-md:hover {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .hover\:border-gray-400:hover {
+    border-color: var(--border-gray-600);
+  }
+
+  .ring-primary-dark {
+    --tw-ring-color: var(--color-primary-phthalo);
+  }
+
+  .focus-within\:ring-primary-dark:focus-within {
+    --tw-ring-color: var(--color-primary-phthalo);
+  }
+
+  .hover\:ring-primary-dark:hover {
+    --tw-ring-color: var(--color-primary-phthalo);
+  }
+
+  .focus\:ring-primary-dark:focus {
+    --tw-ring-color: var(--color-primary-phthalo);
+  }
+}
+
+/* ============================= */
+/*       Button Styles           */
+/* ============================= */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center font-medium rounded-md focus:outline-none transition-all duration-200 ease-in-out active:scale-95;
+  }
+
+  .btn-primary {
+    @apply bg-primary-phthalo text-secondary-aquamarine border border-primary-phthalo;
+  }
+
+  .hover\:btn-primary:hover {
+    @apply bg-primary-sapphire;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary-aquamarine text-primary-phthalo border border-secondary-aquamarine;
+  }
+
+  .hover\:btn-secondary:hover {
+    @apply bg-secondary-neon;
+  }
+
+  .btn-accent {
+    @apply bg-accent-bittersweet text-white border border-accent-bittersweet;
+  }
+
+  .hover\:btn-accent:hover {
+    @apply bg-primary-sapphire;
+  }
+
+  .tymira-datepicker.e-input-group.e-control-wrapper {
+    @apply block w-full bg-white border-2 border-[color:var(--neutral-1)] dark:border-gray-700 rounded-md px-4 py-3 text-sm transition-all focus-within:ring-2 focus-within:[--tw-ring-color:var(--color-primary-phthalo)] focus-within:outline-none;
+  }
+
+  .e-error .e-input {
+    @apply border-red-500 focus-within:ring-red-500;
+  }
+}
+
+/* Custom styling for the calendar */
+.custom-calendar .e-content td {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 500;
+  color: #222;
+  padding: 10px;
+  cursor: pointer;
+}
+
+/* Remove default styles */
+.custom-calendar .e-header,
+.custom-calendar .e-header .e-prev,
+.custom-calendar .e-header .e-next {
+  display: none;
+}
+
+/* Active (selected) day styling */
+.custom-calendar .e-content td.bg-teal-500 {
+  background-color: #06b6d4 !important;
+  color: white !important;
+  border-radius: 50%;
+}
+
+html {
+  font-family: "Campton", sans-serif;
+  /* Default */
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Chillax", sans-serif;
+}
+
+.e-calendar-dashboard {
+  border-spacing: 0;
+  max-width: 10000px;
+  min-width: 240px;
+  padding: 0;
+}
+
+/* Override Syncfusion scheduler styling */
+.e-schedule .e-appointment {
+  /* background-color: var(--color-secondary-aquamarine) !important; */
+  border-radius: 8px !important;
+  font-family: "Chillax", sans-serif;
+  font-weight: 500;
+}
+
+/* 👇 This keeps Syncfusion date picker consistent with input styles */
+.tymira-datepicker.e-control.e-datepicker {
+  @apply w-full h-11 px-4 py-2 rounded-md border border-gray-300 bg-white text-sm text-gray-900 shadow-sm focus:border-primary-phthalo focus:ring-1 focus:ring-primary-phthalo;
+}
+
+.tymira-datepicker input.e-input {
+  @apply w-full bg-transparent outline-none placeholder-gray-400;
+}
+
+/* Responsive Grid Styles */
+.responsive-grid {
+  @apply min-w-full;
+
+  .e-toolbar-items {
+    @apply flex-wrap gap-2 p-1;
+  }
+
+  .e-gridheader,
+  .e-gridcontent {
+    @apply min-w-[600px];
+  }
+
+  .mobile-hidden {
+    @apply hidden md:table-cell;
+  }
+
+  @media (max-width: 768px) {
+    .e-columnheader {
+      padding: 8px !important;
+    }
+
+    .e-rowcell {
+      padding: 6px 8px !important;
+      font-size: 14px;
+    }
+
+    .e-toolbar-item {
+      margin: 2px !important;
+      padding: 4px !important;
+
+      .e-tbar-btn-text {
+        display: none;
+      }
+
+      .e-icons {
+        margin: 0 !important;
+      }
+    }
+
+    .e-gridcontent {
+      min-width: 100%;
+    }
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out forwards;
 }
